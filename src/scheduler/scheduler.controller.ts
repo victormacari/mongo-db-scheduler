@@ -13,9 +13,9 @@ export class SchedulerController {
   @Post()
   @ApiResponse({
     status: 201,
-    description: 'Added reminder'
+    description: 'Added reminder',
   })
-  @ApiResponse({ status: 400, description: 'Add reminder failed'})
+  @ApiResponse({ status: 400, description: 'Add reminder failed' })
   @UseGuards(SchedulerAuthGuard)
   async create(@Body() body: CreateSchedulerPayload): Promise<Scheduler> {
     return await this.schedulerService.create(body);
@@ -24,7 +24,7 @@ export class SchedulerController {
   @Get()
   @ApiResponse({
     status: 200,
-    description: 'Get all reminders'
+    description: 'Get all reminders',
   })
   async findAll(): Promise<Scheduler[]> {
     return await this.schedulerService.findAll();

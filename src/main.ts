@@ -2,10 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import * as qs from 'qs';
 
-import {
-  NodeAdapter,
-  NestNodeApplication,
-} from '@nestjs/platform-node';
+import { NodeAdapter, NestNodeApplication } from '@nestjs/platform-node';
 import {
   BadRequestException,
   Logger,
@@ -43,15 +40,15 @@ async function bootstrap() {
       type: VersioningType.URI,
       defaultVersion: '1',
     });
-    
+
     const swaggerConfig = new DocumentBuilder()
-        .setTitle('Scheduler')
-        .setDescription('Scheduler Docs')
-        .setVersion('1.0')
-        .addBearerAuth()
-        .build()
-      const document = SwaggerModule.createDocument(app, swaggerConfig);
-      SwaggerModule.setup('docs', app, document)
+      .setTitle('Scheduler')
+      .setDescription('Scheduler Docs')
+      .setVersion('1.0')
+      .addBearerAuth()
+      .build();
+    const document = SwaggerModule.createDocument(app, swaggerConfig);
+    SwaggerModule.setup('docs', app, document);
 
     await app.listen(port, '0.0.0.0', () =>
       Logger.log(`Server is listening on ${port}`),
