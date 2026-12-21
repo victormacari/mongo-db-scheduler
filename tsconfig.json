@@ -5,12 +5,10 @@
     "removeComments": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
-    "allowSyntheticDefaultImports": true,
     "target": "ES2021",
     "sourceMap": true,
     "rootDir": "./src",
     "outDir": "./dist",
-    "baseUrl": "./",
     "incremental": true,
     "skipLibCheck": true,
     "strictNullChecks": true,
@@ -19,5 +17,8 @@
     "forceConsistentCasingInFileNames": false,
     "noFallthroughCasesInSwitch": false,
     "ignoreDeprecations": "6.0",
-  }
+    "types": ["node", "vitest/globals"],
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "test", "vitest.config.mts", "vitest.config.e2e.mts"]
 }

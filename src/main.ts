@@ -3,9 +3,9 @@ import { AppModule } from './app.module';
 import * as qs from 'qs';
 
 import {
-  FastifyAdapter,
-  NestFastifyApplication,
-} from '@nestjs/platform-fastify';
+  NodeAdapter,
+  NestNodeApplication,
+} from '@nestjs/platform-node';
 import {
   BadRequestException,
   Logger,
@@ -16,8 +16,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 const port: string = process.env.PORT || '3002';
 async function bootstrap() {
   try {
-    const fastifyAdapter: FastifyAdapter = new FastifyAdapter({
-      logger: false,
+    const nodeAdapter: NodeAdapter = new NodeAdapter({
       maxParamLength: 255,
       querystringParser: (str) =>
         qs.parse(str, {
@@ -25,9 +24,9 @@ async function bootstrap() {
           depth: 10,
         }),
     });
-    const app = await NestFactory.create<NestFastifyApplication>(
+    const app = await NestFactory.create<NestNodeApplication>(
       AppModule,
-      fastifyAdapter,
+      nodeAdapter,
     );
 
     app.useGlobalPipes(
